@@ -1,0 +1,20 @@
+# Sensitive files
+auth.json
+secrets.json
+*.key
+*.vault
+*.env
+
+# State and locks
+*.pid
+*.db
+*.shm
+*.wal
+*.lock
+
+# Dependencies
+bin/
+node/
+
+# OS artifacts
+.DS_Store
