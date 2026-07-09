@@ -1,0 +1,24 @@
+# Jaspa Provider Configuration
+# Milestone 4 - Sprint 2
+
+reasoning:
+
+  primary: auto
+
+  fallback:
+    - groq
+    - gemini
+
+routing:
+
+  coding: groq
+
+  reasoning: gemini
+
+  writing: gemini
+
+  fast: groq
+
+  image: openrouter
+
+  document: gemini

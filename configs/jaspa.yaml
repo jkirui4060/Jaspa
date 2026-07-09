@@ -1,0 +1,17 @@
+jaspa:
+
+  version: 0.4
+
+  codename: Capability
+
+  architecture: Capability Layer
+
+  environment: production
+
+logging:
+
+  level: INFO
+
+memory:
+
+  enabled: true
