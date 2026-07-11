@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jaspa"
+version = "0.1.0"
+description = "Jaspa AI-OS Kernel"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "python-dotenv",
+    "pyyaml",
+    "pydantic",
+    "httpx",
+    "groq",
+]
+
+[project.scripts]
+jaspa = "jaspa.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

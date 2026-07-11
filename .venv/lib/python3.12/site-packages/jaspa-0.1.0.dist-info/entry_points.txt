@@ -1,0 +1,2 @@
+[console_scripts]
+jaspa = jaspa.__main__:main
