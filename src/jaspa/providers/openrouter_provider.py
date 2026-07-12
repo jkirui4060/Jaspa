@@ -3,7 +3,7 @@ import os
 from dotenv import load_dotenv
 from openai import OpenAI
 
-from providers.base_provider import BaseProvider
+from jaspa.providers.base_provider import BaseProvider
 
 
 class OpenRouterProvider(BaseProvider):

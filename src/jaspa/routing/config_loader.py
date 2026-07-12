@@ -11,8 +11,10 @@ class ConfigLoader:
 
     def __init__(self):
 
+        project_root = Path(__file__).resolve().parents[3]
+
         config_path = (
-            Path(__file__).parent.parent
+            project_root
             / "configs"
             / "providers.yaml"
         )
@@ -31,6 +33,7 @@ class ConfigLoader:
     def get_all(self):
 
         return self.config
-def get_routing(self):
 
-    return self.config.get("routing", {})
+    def get_routing(self):
+
+        return self.config.get("routing", {})

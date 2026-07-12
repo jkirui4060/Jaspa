@@ -1,4 +1,4 @@
-from routing.provider_router import ProviderRouter
+from jaspa.routing.provider_router import ProviderRouter
 
 router = ProviderRouter()
 

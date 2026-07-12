@@ -8,7 +8,7 @@ import os
 from dotenv import load_dotenv
 from groq import Groq
 
-from providers.base_provider import BaseProvider
+from jaspa.providers.base_provider import BaseProvider
 
 
 class GroqProvider(BaseProvider):
@@ -18,7 +18,7 @@ class GroqProvider(BaseProvider):
         load_dotenv(os.path.expanduser("~/.config/jaspa/.env"))
 
         self.client = Groq(
-            api_key=os.getenv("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")
+            api_key=os.getenv("GROQ_API_KEY")
         )
 
         self.model = "llama-3.3-70b-versatile"

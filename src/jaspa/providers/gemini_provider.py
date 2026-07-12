@@ -5,7 +5,7 @@ Milestone 4 - Sprint 1
 Initial implementation.
 """
 
-from providers.base_provider import BaseProvider
+from jaspa.providers.base_provider import BaseProvider
 
 
 class GeminiProvider(BaseProvider):

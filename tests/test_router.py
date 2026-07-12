@@ -3,7 +3,7 @@ Provider Router Tests
 Milestone 4 - Sprint 1
 """
 
-from routing.provider_router import ProviderRouter
+from jaspa.routing.provider_router import ProviderRouter
 
 
 def main():
