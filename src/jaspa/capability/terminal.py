@@ -19,9 +19,11 @@ class TerminalCapability(Capability):
         )
 
         return {
+            "status": "success" if result.returncode == 0 else "error",
+            "capability": "terminal",
             "returncode": result.returncode,
             "stdout": result.stdout,
-            "stderr": result.stderr
+            "stderr": result.stderr,
         }
 
     def health_check(self):

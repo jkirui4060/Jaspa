@@ -1,10 +1,14 @@
 import argparse
 
+from jaspa import __version__
 from jaspa.core.controller import AppController
+from jaspa.core.dispatcher import CapabilityDispatcher
 from jaspa.capability.registry import CapabilityRegistry
 from jaspa.providers.adapter import ProviderAdapter
 from jaspa.portal.status import PortalStatus
-from jaspa import __version__
+
+from jaspa.agents.service import AgentService
+from jaspa.agents.manager import AgentManager
 
 
 def doctor():
@@ -12,7 +16,6 @@ def doctor():
     print("--- Jaspa Doctor Report ---")
 
     reg = CapabilityRegistry()
-
     ctrl = AppController()
 
     ctrl.initialize(registry=reg)
@@ -22,90 +25,95 @@ def doctor():
     adapter = ProviderAdapter()
 
     print(f"Providers Discovered: {len(adapter.available_providers())}")
-
     print("System Health: OK")
-
 
 
 def run_shell():
 
-    adapter = ProviderAdapter()
+    registry = CapabilityRegistry()
+
+    controller = AppController()
+
+    controller.initialize(registry=registry)
+
+    dispatcher = CapabilityDispatcher(registry)
 
     print("Jaspa Shell")
     print("Type 'exit' to quit.\n")
 
-
     while True:
 
-        prompt = input("jaspa> ")
+        prompt = input("jaspa> ").strip()
 
         if prompt.lower() in ("exit", "quit"):
             break
 
+        if not prompt:
+            continue
 
-        result = adapter.execute(prompt)
+        capability = dispatcher.dispatch(prompt)
 
+        result = capability.execute(prompt)
 
-        if result["status"] == "success":
+        print(f"\n[{capability.name}]\n")
 
-            capability = result.get("capability", "unknown")
+        if isinstance(result, dict):
 
-            provider = result.get("provider", "unknown")
+            if result.get("stdout"):
+                print(result["stdout"], end="")
 
-            print(f"\n[{capability} → {provider}]\n")
+            elif result.get("data"):
+                print(result["data"])
 
-            print(result["data"])
+            elif result.get("message"):
+                print(result["message"])
 
-            print()
+            else:
+                print(result)
 
+            if result.get("stderr"):
+                print(result["stderr"], end="")
 
         else:
+            print(result)
 
-            print(f"\nError: {result['message']}\n")
-
+        print()
 
 
 def main():
 
     parser = argparse.ArgumentParser(
-        description="Jaspa AI-OS CLI"
+        description="Jaspa AI Operating System"
     )
 
-
-    subparsers = parser.add_subparsers(
-        dest="command"
-    )
-
+    subparsers = parser.add_subparsers(dest="command")
 
     subparsers.add_parser("doctor")
-
     subparsers.add_parser("version")
-
     subparsers.add_parser("capabilities")
-
     subparsers.add_parser("providers")
-
     subparsers.add_parser("shell")
-
     subparsers.add_parser("portal")
 
-
+    agent_parser = subparsers.add_parser("agent")
+    agent_parser.add_argument(
+        "action",
+        choices=[
+            "start",
+            "stop",
+            "status"
+        ]
+    )
 
     args = parser.parse_args()
-
-
 
     if args.command == "doctor":
 
         doctor()
 
-
-
     elif args.command == "version":
 
         print(f"Jaspa Version: {__version__}")
-
-
 
     elif args.command == "capabilities":
 
@@ -117,8 +125,6 @@ def main():
 
         print(reg.list())
 
-
-
     elif args.command == "providers":
 
         adapter = ProviderAdapter()
@@ -128,13 +134,9 @@ def main():
             f"Health: {adapter.health()}"
         )
 
-
-
     elif args.command == "shell":
 
         run_shell()
-
-
 
     elif args.command == "portal":
 
@@ -146,24 +148,37 @@ def main():
 
         adapter = ProviderAdapter()
 
+        manager = AgentManager(reg)
 
         portal = PortalStatus(
             controller=ctrl,
             registry=reg,
-            adapter=adapter
+            adapter=adapter,
+            manager=manager
         )
 
+        portal.display()
 
-        print(portal.snapshot())
+    elif args.command == "agent":
 
+        service = AgentService()
 
+        if args.action == "start":
+
+            service.start()
+
+        elif args.action == "stop":
+
+            service.stop()
+
+        elif args.action == "status":
+
+            print(service.status())
 
     else:
 
         parser.print_help()
 
 
-
 if __name__ == "__main__":
-
     main()

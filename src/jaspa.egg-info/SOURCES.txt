@@ -8,6 +8,14 @@ src/jaspa.egg-info/dependency_links.txt
 src/jaspa.egg-info/entry_points.txt
 src/jaspa.egg-info/requires.txt
 src/jaspa.egg-info/top_level.txt
+src/jaspa/agents/__init__.py
+src/jaspa/agents/base.py
+src/jaspa/agents/client.py
+src/jaspa/agents/local_agent.py
+src/jaspa/agents/manager.py
+src/jaspa/agents/registry.py
+src/jaspa/agents/server.py
+src/jaspa/agents/service.py
 src/jaspa/capability/__init__.py
 src/jaspa/capability/base.py
 src/jaspa/capability/chat.py
